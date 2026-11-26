@@ -1,5 +1,5 @@
 /* Halo service worker: offline app shell, stale-while-revalidate for same-origin files. */
-const CACHE = 'halo-v1';
+const CACHE = 'halo-v2';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'assets/hero.webp', 'assets/icon.svg', 'assets/icon-192.png', 'assets/icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
